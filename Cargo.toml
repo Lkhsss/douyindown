@@ -1,0 +1,21 @@
+[package]
+name = "douyindown"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+futures-util = "0.3.31"
+regex = "1.11.1"
+reqwest = { version = "0.12.23", features = ["stream"] }
+serde_json = "1.0.143"
+tokio = { version = "1.47.1", features = ["macros","rt-multi-thread"] }
+url = "2.5.4"
+
+
+[profile.release]
+#缩小编译后体积
+strip = true
+# strip = "debuginfo" #仅移除debug信息
+lto = true      #启用链接时间优化
+panic = "abort" #panic时直接abort
+opt-level = "z" #优化级别
